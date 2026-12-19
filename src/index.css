@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens. Colors were measured from the reference design
+   (deep navy, violet gradients, whitesmoke text, hairline borders).
+   Tailwind turns each --color-* into utilities: bg-ink, text-mist…
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #1a1927; /* darkest section background */
+  --color-navy: #1a154a;
+  --color-heading: #1e1b47; /* headings on light sections */
+  --color-primary: #4038cc; /* main button */
+  --color-accent: #6158ff; /* secondary button, highlights */
+  --color-violet: #584fff;
+  --color-lilac: #7661c8;
+  --color-glow: #9a8cff;
+  --color-hair: #4c62a2; /* hairline borders (purple) */
+  --color-mist: #f5f5f5; /* whitesmoke: text on dark, light section bg */
+  --color-muted: #a2a1ae; /* secondary text on dark */
+  --color-muted-dark: #55546a; /* secondary text on light (passes contrast) */
+  --color-good: #3ddc97;
+  --color-good-dark: #137a4b;
+  --color-bad: #ff9b9b;
+  --color-bad-dark: #b42318;
+
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------------------------- Base -------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Arabic: its own font, taller lines (Arabic letters need more room),
+   and slightly larger text, because Arabic looks smaller at the same px. */
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.8;
+  font-size: 1.04rem;
+}
+/* Light (300) Arabic is too thin to read; use regular weight instead. */
+html[lang="ar"] .font-light {
+  font-weight: 400;
+}
+
+/* Sections stop below the fixed navigation bar when we scroll to them. */
+[data-section] {
+  scroll-margin-top: 96px;
+}
+
+/* Visible keyboard focus everywhere (in the base layer, so a component
+   can still opt out with a utility like focus:outline-none). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-glow);
+    outline-offset: 3px;
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-primary);
+  }
+}
+
+/* Code and numbers always read left to right, even inside Arabic text. */
+code,
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Custom classes live in the "components" layer, so Tailwind utilities
+   (like bg-navy/55) can still override them. */
+@layer components {
+/* ------------------------- Backgrounds ---------------------------- */
+/* Hero gradient: dark navy to bright violet, glow in the top corner.
+   In Arabic the glow moves to the other corner (mirrored layout). */
+.bg-hero {
+  background:
+    radial-gradient(circle at 100% 0%, #9a8cff 0%, rgba(154, 140, 255, 0.6) 18%, rgba(154, 140, 255, 0) 50%),
+    linear-gradient(105deg, #080637 0%, #14095a 35%, #2a1a9e 65%, #4a24ff 100%);
+}
+[dir="rtl"] .bg-hero {
+  background:
+    radial-gradient(circle at 0% 0%, #9a8cff 0%, rgba(154, 140, 255, 0.6) 18%, rgba(154, 140, 255, 0) 50%),
+    linear-gradient(255deg, #080637 0%, #14095a 35%, #2a1a9e 65%, #4a24ff 100%);
+}
+
+/* "Silk" band: diagonal violet waves (CSS only, no video). */
+.bg-silk {
+  background:
+    radial-gradient(120% 60% at 80% 20%, rgba(154, 140, 255, 0.55), transparent 60%),
+    radial-gradient(90% 50% at 10% 90%, rgba(88, 79, 255, 0.55), transparent 60%),
+    repeating-linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 90px),
+    linear-gradient(160deg, #2a1a9e 0%, #3b2bd6 45%, #5a4dff 100%);
+}
+
+/* Purple card gradient (from the reference's card style). */
+.bg-card {
+  background: linear-gradient(135deg, #6357e6, #4c45d0 40%, #332a9d 70%, #211b7e);
+}
+/* Soft light card (used on light sections). */
+.bg-paper {
+  background: radial-gradient(circle at 100% 100%, #fff, #f5f5f7 55%, #eaeaed);
+}
+
+/* Glass panel: translucent, blurred, hairline border, inner highlights. */
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 3px #ffffff26,
+    inset 0 4px 8px #ffffff14,
+    inset 1px 1px 5px #ffffff2e,
+    inset 0 -2px 5px #00000006;
+}
+.glass-strong {
+  box-shadow:
+    inset 0 1px 1px #ffffff80,
+    inset 0 2px 4px #ffffff40,
+    inset 2px 1px 3px #ffffff1f,
+    inset 0 -2px 3px #00000014;
+}
+
+/* Slowly drifting blurred light shapes ("aurora") behind the hero. */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: drift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, -8%, 0) scale(1.15);
+  }
+}
+
+/* Spinning light around the selected pipeline step. */
+.spin-border {
+  position: relative;
+  isolation: isolate;
+}
+.spin-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 70%,
+    rgba(190, 180, 255, 0.95) 80%,
+    rgba(100, 75, 240, 1) 87%,
+    rgba(190, 180, 255, 0.95) 93%,
+    transparent 100%
+  );
+  animation: border-spin 2.5s linear infinite;
+}
+@keyframes border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Link underline that grows from the reading start on hover. */
+.underline-grow {
+  position: relative;
+}
+.underline-grow::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+[dir="rtl"] .underline-grow::after {
+  transform-origin: right;
+}
+.underline-grow:hover::after,
+.underline-grow:focus-visible::after {
+  transform: scaleX(1);
+}
+
+}
+
+/* Range sliders in brand color. */
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+/* ---------------------- Reduced motion ---------------------------- */
+/* People who ask their system for less motion get a still page. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

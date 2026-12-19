@@ -1,0 +1,9 @@
+# Render Blueprint: deploys this project as a free Static Site.
+# Static sites are served from Render's CDN and never "sleep",
+# so no keep-alive pinging is needed.
+services:
+  - type: web
+    runtime: static
+    name: rag-explained
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist

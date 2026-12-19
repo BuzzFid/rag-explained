@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "siteName": "RAG Explained",
+    "learnTitle": "RAG Explained · Learn",
+    "quizTitle": "RAG Explained · Quiz",
+    "switchTo": "عربي",
+    "switchLabel": "التبديل إلى العربية (Switch to Arabic)"
+  },
+  "common": {
+    "simulated": "Practice demo",
+    "skip": "Skip to main content",
+    "home": "RAG Explained home"
+  },
+  "nav": {
+    "lessons": "Lessons",
+    "pipeline": "How it works",
+    "tryIt": "Try it",
+    "quiz": "Quiz",
+    "takeQuiz": "Take the quiz",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "sections": {
+      "problem": "The problem",
+      "what": "What is RAG?",
+      "pillars": "What the name means",
+      "pipeline": "The 7 steps",
+      "chunking": "Try: cutting text",
+      "retrieval": "Try: finding answers",
+      "terms": "Key words"
+    }
+  },
+  "hero": {
+    "pill": "For everyone · no tech knowledge needed",
+    "title": "RAG, explained simply",
+    "definition": "RAG is a way to make AI chatbots look up the answer in real documents before they reply, instead of guessing.",
+    "start": "Start learning",
+    "quiz": "Take the quiz",
+    "visualLabel": "Animation: a question moving through the seven steps of RAG",
+    "now": "Now",
+    "pause": "Pause animation",
+    "play": "Play animation"
+  },
+  "problem": {
+    "pill": "The problem",
+    "title": "Why AI chatbots sometimes get it wrong",
+    "intro": "AI chatbots are programs you can type questions to. They learned by reading a huge amount of text, so they are great at writing. But they have three weak spots.",
+    "cards": [
+      {
+        "tag": "It guesses",
+        "title": "Making things up (Hallucination)",
+        "text": "If the chatbot doesn't know the answer, it may guess. The guess can sound sure, but still be wrong."
+      },
+      {
+        "tag": "It can't see your papers",
+        "title": "It doesn't know your files",
+        "text": "It has never read your university's rules or your company's papers. So it can't answer questions about them."
+      },
+      {
+        "tag": "Old news",
+        "title": "It misses recent changes",
+        "text": "It stopped learning on a certain date. If a rule changed after that, it doesn't know."
+      }
+    ]
+  },
+  "what": {
+    "pill": "The idea",
+    "title": "So, what is RAG?",
+    "definition": "RAG hands the chatbot the right pages from your documents, together with your question. Then the chatbot answers using those pages.",
+    "analogyTitle": "It's like an open-book exam",
+    "closedLabel": "Without RAG",
+    "closedTitle": "Closed-book exam",
+    "closedText": "The student answers from memory. If they forgot, they guess.",
+    "openLabel": "With RAG",
+    "openTitle": "Open-book exam",
+    "openText": "The student first finds the right page in the book. Then they answer from it, and can show you the page.",
+    "note": "RAG doesn't change the chatbot itself. It just gives it the right pages to read first."
+  },
+  "pillars": {
+    "pill": "What the name means",
+    "title": "Find, add, answer",
+    "intro": "RAG is short for Retrieval-Augmented Generation. That sounds hard, but it just means three simple steps.",
+    "items": [
+      {
+        "letter": "R",
+        "name": "Find (Retrieval)",
+        "text": "Search your documents for the parts that match the question."
+      },
+      {
+        "letter": "A",
+        "name": "Add (Augmentation)",
+        "text": "Put those parts next to the question."
+      },
+      {
+        "letter": "G",
+        "name": "Answer (Generation)",
+        "text": "The chatbot writes the answer using those parts."
+      }
+    ]
+  },
+  "pipeline": {
+    "pill": "Step by step",
+    "title": "How it works, in 7 small steps",
+    "intro": "Click a step to see what goes in and what comes out. Our example is a university chatbot that answers students using the student handbook.",
+    "hint": "Tip: you can also use the arrow keys.",
+    "listLabel": "The steps of RAG",
+    "prepare": "First, get the documents ready (done once)",
+    "everyQuestion": "Then, for every question",
+    "step": "Step {n}",
+    "input": "Goes in",
+    "output": "Comes out",
+    "exampleNote": "Example only. Real lists of numbers are much longer.",
+    "steps": [
+      {
+        "id": "documents",
+        "name": "Collect the documents",
+        "short": "Gather the papers",
+        "explain": "First, we collect the documents the chatbot is allowed to use. Here, that is the student handbook.",
+        "input": "The handbook (a PDF and some web pages)",
+        "output": "The text of the handbook"
+      },
+      {
+        "id": "chunking",
+        "name": "Cut into small pieces (Chunking)",
+        "short": "Small pieces are easy to search",
+        "explain": "The handbook is long. So we cut it into small pieces of a few sentences each. Small pieces are much easier to search.",
+        "input": "The whole handbook",
+        "output": "Piece 1: “Students can add or drop a course during the first two weeks…”\nPiece 2: “Students must attend at least 75% of the classes…”"
+      },
+      {
+        "id": "embeddings",
+        "name": "Turn pieces into numbers (Embeddings)",
+        "short": "So a computer can compare meaning",
+        "explain": "Computers compare numbers better than words. So each piece gets a list of numbers that stands for its meaning. Pieces about similar things get similar numbers.",
+        "input": "Piece 1: “Students can add or drop a course…”",
+        "output": "[0.12, -0.48, 0.91, 0.05, …]"
+      },
+      {
+        "id": "vectordb",
+        "name": "Store them (Vector database)",
+        "short": "A smart library",
+        "explain": "All the pieces and their numbers are saved in a special database. Think of it as a smart library that quickly finds pieces with a similar meaning.",
+        "input": "All the pieces and their numbers",
+        "output": "A library of the handbook that you can search"
+      },
+      {
+        "id": "retrieval",
+        "name": "Find the best pieces (Retrieval)",
+        "short": "Search for the question",
+        "explain": "A student asks a question. The question also gets numbers. Then the library finds the pieces with the closest numbers. Those pieces most likely hold the answer.",
+        "input": "“Can I drop a course in week 4?”",
+        "output": "The 3 best pieces:\n1. Adding and dropping courses\n2. Attendance\n3. Library"
+      },
+      {
+        "id": "augment",
+        "name": "Give them to the chatbot (Prompt)",
+        "short": "Question + best pieces",
+        "explain": "We send the chatbot one message with three parts: a short instruction, the best pieces, and the question. This message is called a prompt.",
+        "input": "The question and the 3 best pieces",
+        "output": "“Answer using only these pieces:\n[1] Students can add or drop a course…\n[2] …  [3] …\nQuestion: Can I drop a course in week 4?”"
+      },
+      {
+        "id": "answer",
+        "name": "Write the answer",
+        "short": "Based on the pieces",
+        "explain": "The chatbot reads the message and writes the answer. Because the pieces are numbered, it can show which one it used.",
+        "input": "The message (prompt)",
+        "output": "“Yes, until the end of week 8. But it will show as W on your record [1].”"
+      }
+    ]
+  },
+  "chunking": {
+    "pill": "Try it yourself · Cutting text",
+    "title": "Cut a text into pieces",
+    "intro": "Type or paste any text, in English or Arabic. Then move the sliders to change the size of each piece, and watch the pieces change right away. The overlap repeats a little text from the piece before, so a sentence cut in the middle is not lost.",
+    "textLabel": "Your text",
+    "sample": "Use the example text",
+    "clear": "Clear",
+    "unitLabel": "Count the size in",
+    "units": { "chars": "Letters", "words": "Words" },
+    "sizeLabel": "Piece size",
+    "overlapLabel": "Overlap (repeated part)",
+    "count": "Pieces: {count}",
+    "chunk": "Piece {n}",
+    "length": "{n} {unit}",
+    "unitShort": { "chars": "letters", "words": "words" },
+    "legend": "Highlighted = repeated from the piece before",
+    "tip": "If a piece is too small, it loses its meaning. If it is too big, it mixes many topics. The goal is a good balance.",
+    "errors": {
+      "empty": "Type or paste some text to see the pieces.",
+      "overlap": "The overlap must be smaller than the piece size. Move the overlap slider down.",
+      "truncated": "Showing only the first {max} pieces. Make the pieces bigger to see all of the text."
+    },
+    "sampleText": "Adding and dropping courses: Students can add or drop a course during the first two weeks of the semester with no penalty. From week 3 until the end of week 8, a dropped course appears as W (withdrawn) on the transcript. After week 8, courses cannot be dropped.\n\nAttendance: Students must attend at least 75% of the classes in each course. A student who misses more than 25% of the classes may be barred from the final exam.\n\nLibrary: The main library is open from 8 am to 10 pm, Sunday to Thursday. Students can borrow up to five books for two weeks."
+  },
+  "retrieval": {
+    "pill": "Try it yourself · Finding answers",
+    "title": "Ask the student handbook",
+    "intro": "Pick a question a student might ask. See which pieces of the handbook are found. Then compare the chatbot's answer without RAG and with RAG.",
+    "simNote": "This is a practice demo. The match scores are worked out in a simple way inside your browser, and the answers were written in advance. No real AI is used.",
+    "pick": "Pick a question",
+    "kbTitle": "The handbook: {count} pieces",
+    "kbShow": "See all pieces",
+    "top": "The 3 best matching pieces",
+    "rank": "#{n}",
+    "score": "Match",
+    "promptShow": "Peek: the message sent to the chatbot",
+    "promptIntro": "Answer the student's question using only the pieces below. If the answer isn't there, say you don't know. Show which piece you used, like this: [1].",
+    "promptSources": "Pieces:",
+    "promptQuestion": "Question:",
+    "withoutTitle": "Without RAG",
+    "withoutSub": "The chatbot answers from memory, and guesses",
+    "withTitle": "With RAG",
+    "withSub": "The chatbot answers from the handbook pieces",
+    "noMatch": "No piece of the handbook matches this question.",
+    "handbookName": "Example University · Student Handbook (made up for this demo)",
+    "chunks": [
+      {
+        "title": "Adding and dropping courses",
+        "text": "Students can add or drop a course during the first two weeks of the semester with no penalty. From week 3 until the end of week 8, a dropped course appears as W (withdrawn) on the transcript. After week 8, courses cannot be dropped."
+      },
+      {
+        "title": "Attendance",
+        "text": "Students must attend at least 75% of the classes in each course. A student who misses more than 25% of the classes may be barred from the final exam."
+      },
+      {
+        "title": "Final exams and make-up exams",
+        "text": "Final exams take place in the last two weeks of the semester. A student who misses a final exam for a medical reason can request a make-up exam within three days by giving a medical report to the dean's office."
+      },
+      {
+        "title": "Library",
+        "text": "The main library is open from 8 am to 10 pm, Sunday to Thursday. Students can borrow up to five books for two weeks and renew them online once."
+      },
+      {
+        "title": "Student housing",
+        "text": "Applications for student housing open four weeks before each semester. Priority goes to first-year students and to students who live more than 100 km from campus."
+      },
+      {
+        "title": "Academic probation",
+        "text": "A student whose GPA falls below 2.0 is placed on academic probation. A student on probation can register for at most 12 credit hours in the next semester."
+      },
+      {
+        "title": "Credit hours",
+        "text": "A full-time student registers for 12 to 18 credit hours each semester. Registering for more than 18 credit hours needs approval from the academic advisor."
+      },
+      {
+        "title": "Wi-Fi and email accounts",
+        "text": "Every student gets a university email and Wi-Fi account. A forgotten password can be reset at the IT help desk in Building C by showing a student ID card."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Can I drop a course in week 4?",
+        "without": "Most universities let you drop a course in the first month, so week 4 should be fine and it won't appear on your record.",
+        "with": "Yes, but it is no longer free. From week 3 to the end of week 8 a dropped course shows as W (withdrawn) on your transcript. After week 8 you cannot drop it [1]."
+      },
+      {
+        "q": "How many classes can I miss before I am barred from the final exam?",
+        "without": "Usually you can miss up to 30% of classes, and teachers often allow more with a good excuse.",
+        "with": "You must attend at least 75% of the classes in each course. If you miss more than 25%, you may be barred from the final exam [1]."
+      },
+      {
+        "q": "I was sick on the day of my final exam. Can I take a make-up exam?",
+        "without": "Make-up exams are usually not allowed. You will probably need to repeat the course next year.",
+        "with": "Yes. If you missed the final exam for a medical reason, request a make-up exam within three days and give a medical report to the dean's office [1]."
+      },
+      {
+        "q": "How many books can I borrow from the library?",
+        "without": "Libraries usually let students borrow about ten books for a month.",
+        "with": "You can borrow up to five books for two weeks, and renew them online once [1]."
+      },
+      {
+        "q": "I forgot my Wi-Fi password. How do I reset it?",
+        "without": "Click “Forgot password” on the login page and a new one will be sent to your phone.",
+        "with": "Go to the IT help desk in Building C and show your student ID card. They can reset the password [1]."
+      }
+    ]
+  },
+  "terms": {
+    "pill": "Key words",
+    "title": "Words to remember",
+    "items": [
+      { "term": "AI chatbot (LLM)", "def": "A program you can chat with. It learned from a huge amount of text and writes answers. Experts call it an LLM, a Large Language Model." },
+      { "term": "Hallucination", "def": "When a chatbot makes up an answer that sounds right but is wrong." },
+      { "term": "RAG (Retrieval-Augmented Generation)", "def": "Find the right parts of your documents, give them to the chatbot, and let it answer from them." },
+      { "term": "Chunk", "def": "A small piece of a long document." },
+      { "term": "Overlap", "def": "A little text repeated between two pieces, so nothing is cut in half." },
+      { "term": "Embedding", "def": "A list of numbers that stands for the meaning of a piece of text." },
+      { "term": "Vector database", "def": "A smart library that stores the pieces and quickly finds similar ones." },
+      { "term": "Match score (Similarity score)", "def": "How close a piece is to the question. Higher is a better match." },
+      { "term": "Prompt", "def": "The message sent to the chatbot: an instruction, the best pieces, and the question." }
+    ]
+  },
+  "cta": {
+    "title": "Ready for a quick check?",
+    "text": "Five easy questions. You will see why each answer is right or wrong.",
+    "button": "Start the quiz"
+  },
+  "quiz": {
+    "pill": "Quiz",
+    "title": "Quick check",
+    "intro": "Five easy questions. Pick an answer to see if it is right, and why.",
+    "progress": "Question {n} of {total}",
+    "correct": "Correct!",
+    "incorrect": "Not quite.",
+    "rightAnswer": "Right answer: {answer}",
+    "next": "Next question",
+    "finish": "See my score",
+    "resultTitle": "Your score",
+    "score": "{score} / {total}",
+    "high": "Great job! You understand the basics of RAG.",
+    "mid": "Good start. Look at the questions you missed, then try again.",
+    "low": "Keep going. Read the lesson once more, then try again.",
+    "review": "Your answers",
+    "yourAnswer": "Your answer: {answer}",
+    "retry": "Try again",
+    "back": "Back to the lesson",
+    "reread": "Read this part of the lesson",
+    "letters": ["A", "B", "C", "D"],
+    "questions": [
+      {
+        "q": "What does RAG help a chatbot do?",
+        "section": "what",
+        "answer": 1,
+        "options": [
+          { "text": "Answer faster", "feedback": "Speed is not the goal. RAG actually adds a search before the answer." },
+          { "text": "Look things up in real documents before answering, instead of guessing", "feedback": "Yes! RAG gives the chatbot the right pages, so it guesses less." },
+          { "text": "Translate between languages", "feedback": "That is a different job. RAG is about finding the right information first." },
+          { "text": "Build a new chatbot from scratch", "feedback": "No. RAG doesn't build or change the chatbot. It only gives it pages to read." }
+        ]
+      },
+      {
+        "q": "In the “open-book exam” idea, what is the book?",
+        "section": "what",
+        "answer": 2,
+        "options": [
+          { "text": "The chatbot", "feedback": "The chatbot is the student who writes the answer, not the book." },
+          { "text": "The question", "feedback": "The question is what the student must answer. The book is where they look." },
+          { "text": "Your documents", "feedback": "Exactly. The chatbot looks up the right pages in your documents and answers from them." },
+          { "text": "The chatbot's memory", "feedback": "Memory is the closed-book exam. With RAG, the chatbot reads real pages." }
+        ]
+      },
+      {
+        "q": "Why do we cut long documents into small pieces?",
+        "section": "pipeline",
+        "answer": 0,
+        "options": [
+          { "text": "Small pieces are easier to search, so the right part can be found", "feedback": "Right. It is much easier to find one useful paragraph than to search a whole book." },
+          { "text": "To delete the parts we don't need", "feedback": "Nothing is deleted. Every piece is kept, so it can be found later." },
+          { "text": "To make the text look nicer", "feedback": "Looks don't matter here. The pieces are cut to make searching easier." },
+          { "text": "Because the chatbot can only read one word at a time", "feedback": "No, the chatbot can read many sentences. Small pieces just make searching easier." }
+        ]
+      },
+      {
+        "q": "What does a high match score mean?",
+        "section": "retrieval",
+        "answer": 3,
+        "options": [
+          { "text": "The piece is long", "feedback": "Length doesn't matter. The score shows how well the piece matches the question." },
+          { "text": "The answer is surely true", "feedback": "Not always. A high score means a close match, but it is still good to check the source." },
+          { "text": "The document is new", "feedback": "The score doesn't know the date. It only measures how close the piece is to the question." },
+          { "text": "The piece is very close to the question", "feedback": "Correct. The search keeps the pieces with the highest scores." }
+        ]
+      },
+      {
+        "q": "The university chatbot keeps giving last year's dates. What is the best fix?",
+        "section": "problem",
+        "answer": 1,
+        "options": [
+          { "text": "Use a bigger chatbot", "feedback": "A bigger chatbot would still read the same old handbook, so it would repeat the old dates." },
+          { "text": "Update the handbook, so the chatbot reads the new rules", "feedback": "Yes! With RAG, you fix old answers by updating the documents." },
+          { "text": "Ask the question in another language", "feedback": "The language doesn't change what the handbook says." },
+          { "text": "Make the pieces bigger", "feedback": "Bigger pieces of an old handbook are still old." }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "A simple guide to RAG, for everyone.",
+    "learn": "Learn",
+    "practice": "Practice",
+    "note": "The demos run in your browser with example data. The scores and answers are pretend, not from a real AI. Example University is made up.",
+    "top": "Back to top",
+    "project": "A university project for the course CPIS-360",
+    "author": "Made by Abdalmalek Alsebaee"
+  }
+}
